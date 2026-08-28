@@ -1,0 +1,2 @@
+test,Team Game,0,0
+normal,Team Game,0,0

@@ -1,0 +1,25 @@
+{
+  "name": "My Farm",
+  "uuid": "cb0b186b-c989-4617-97c1-8ad0654cfb07",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "dependencies": {
+    "crypto-es": "^1.2.7"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "node docs/agent/testing/run-smoke.mjs",
+    "test:smoke": "node docs/agent/testing/run-smoke.mjs",
+    "test:reconnect": "node docs/agent/testing/run-smoke.mjs reconnect",
+    "test:uimgr": "node docs/agent/testing/run-smoke.mjs uimgr",
+    "test:seed-node": "node docs/agent/testing/run-smoke.mjs seed-node"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -1,0 +1,273 @@
+{
+    "importBase": "import",
+    "nativeBase": "native",
+    "name": "Loading",
+    "deps": [
+        "GameFrame"
+    ],
+    "uuids": [
+        "0912ae9f-d682-4a31-991a-044428ed037b",
+        "0ad6d70cf",
+        "1367a9b5-58a3-4ec1-80d8-f5ae1f712ffa",
+        "19d72e9d0",
+        "19d72e9d0@6c48a",
+        "28211abf-a331-4e16-ab26-5ad053425e6b",
+        "28bccbc8-a1e3-4463-b946-3a7f9b38ceae",
+        "29ecd9d0-4947-4579-bbbc-e93e073154de",
+        "310e0d75-bd74-4bf9-a19a-8537744b8dfb",
+        "46211e9e-8293-4fc8-838a-ede467274141",
+        "4775cb05-8bc4-432f-bc7e-b890e3d404b3",
+        "4cecde51-d46d-4b20-b02e-e58f063ec56f",
+        "53617ecb-9e2f-4738-9056-f9c7f7027e6a@f9941",
+        "610c32ee-c9ef-4712-b6cc-90089a43f0d9",
+        "7183d48f-e663-4dd1-9d45-635b5c8805b8@f9941",
+        "73633474-2fa3-42e3-bf51-aec7dfd41bcf@f9941",
+        "7c71c6c5-97ca-4c59-a345-3130106b8e26@f9941",
+        "7ff011ee-4efb-455d-8042-4df9ca7dad13@f9941",
+        "8176ed90-c365-46ab-b173-14ef03ff5aef",
+        "8e3acc08-720a-486c-99b9-51f280ca536e@f9941",
+        "98d92e6a-ef0e-440b-90f0-2d710089cb09",
+        "9e209bde-45e4-41cd-a442-0e2dab35ae90",
+        "a6ff28ac-cf8a-40a8-b9fa-a2eed8d8caf0@f9941",
+        "bd1bcaba-bd7d-4a71-b143-997c882383e4",
+        "bd1bcaba-bd7d-4a71-b143-997c882383e4@6c48a",
+        "bd1bcaba-bd7d-4a71-b143-997c882383e4@f9941",
+        "c35c7691-d271-47af-9f1b-b58eb87e52ac",
+        "c566eb82-298f-45ae-8bac-bc602071bd2a@f9941",
+        "cb05738c-79ef-47b9-90f9-028b56e65bcb",
+        "cbac5534-793e-4ef0-8a55-38a6cca68502@f9941",
+        "d5c25e21-3de1-47eb-a809-d1d6e4bfb086@f9941",
+        "daadcdaf-a58d-4f50-a85e-84d8ad29618d@f9941",
+        "df353d39-63c2-41d3-b2aa-2d613e2e4e76@f9941",
+        "e84b6ba7-bcc4-4501-b993-c929144d2001@f9941",
+        "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc",
+        "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc@6c48a",
+        "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc@f9941",
+        "f32a852f-d9c1-469e-9dc4-bf0b55f5c992@f9941",
+        "ff034275-f1aa-43da-9f03-7b5044a15d3c@f9941"
+    ],
+    "paths": {
+        "29ecd9d0-4947-4579-bbbc-e93e073154de": [
+            "audios/btn_cancel",
+            "cc.AudioClip",
+            1
+        ],
+        "4775cb05-8bc4-432f-bc7e-b890e3d404b3": [
+            "audios/btn_click",
+            "cc.AudioClip",
+            1
+        ],
+        "310e0d75-bd74-4bf9-a19a-8537744b8dfb": [
+            "audios/tab_switch",
+            "cc.AudioClip",
+            1
+        ],
+        "0912ae9f-d682-4a31-991a-044428ed037b": [
+            "audios/tab_switch_2",
+            "cc.AudioClip",
+            1
+        ],
+        "7c71c6c5-97ca-4c59-a345-3130106b8e26@f9941": [
+            "texture/btn_huang/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8e3acc08-720a-486c-99b9-51f280ca536e@f9941": [
+            "texture/btn_lan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7ff011ee-4efb-455d-8042-4df9ca7dad13@f9941": [
+            "texture/common_popup_bg/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "cbac5534-793e-4ef0-8a55-38a6cca68502@f9941": [
+            "texture/com_mask/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "daadcdaf-a58d-4f50-a85e-84d8ad29618d@f9941": [
+            "texture/D_duanxian/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "53617ecb-9e2f-4738-9056-f9c7f7027e6a@f9941": [
+            "texture/G_gou/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d5c25e21-3de1-47eb-a809-d1d6e4bfb086@f9941": [
+            "texture/H_hd_di2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ff034275-f1aa-43da-9f03-7b5044a15d3c@f9941": [
+            "texture/img_honghenglan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a6ff28ac-cf8a-40a8-b9fa-a2eed8d8caf0@f9941": [
+            "texture/J_jindu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "73633474-2fa3-42e3-bf51-aec7dfd41bcf@f9941": [
+            "texture/J_jindu_di/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e84b6ba7-bcc4-4501-b993-c929144d2001@f9941": [
+            "texture/loading/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7183d48f-e663-4dd1-9d45-635b5c8805b8@f9941": [
+            "texture/P_phb_xian/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc": [
+            "texture/toast",
+            "cc.ImageAsset",
+            1
+        ],
+        "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc@6c48a": [
+            "texture/toast/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc@f9941": [
+            "texture/toast/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "f32a852f-d9c1-469e-9dc4-bf0b55f5c992@f9941": [
+            "texture/T_tc_gb/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "df353d39-63c2-41d3-b2aa-2d613e2e4e76@f9941": [
+            "texture/T_tc_lu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c35c7691-d271-47af-9f1b-b58eb87e52ac": [
+            "ui/LoadingPanel",
+            "cc.Prefab",
+            1
+        ],
+        "610c32ee-c9ef-4712-b6cc-90089a43f0d9": [
+            "ui/LoginPanel",
+            "cc.Prefab",
+            1
+        ],
+        "28211abf-a331-4e16-ab26-5ad053425e6b": [
+            "ui/NetDisconnectPanel",
+            "cc.Prefab",
+            1
+        ],
+        "8176ed90-c365-46ab-b173-14ef03ff5aef": [
+            "ui/NoticePanel",
+            "cc.Prefab",
+            1
+        ],
+        "cb05738c-79ef-47b9-90f9-028b56e65bcb": [
+            "ui/PromptPanel",
+            "cc.Prefab",
+            1
+        ],
+        "9e209bde-45e4-41cd-a442-0e2dab35ae90": [
+            "ui/ToastPanel",
+            "cc.Prefab",
+            1
+        ],
+        "1367a9b5-58a3-4ec1-80d8-f5ae1f712ffa": [
+            "ui/WaitingPanel",
+            "cc.Prefab",
+            1
+        ]
+    },
+    "scenes": {},
+    "packs": {
+        "0ad6d70cf": [
+            "0912ae9f-d682-4a31-991a-044428ed037b",
+            "1367a9b5-58a3-4ec1-80d8-f5ae1f712ffa",
+            "19d72e9d0",
+            "19d72e9d0@6c48a",
+            "28211abf-a331-4e16-ab26-5ad053425e6b",
+            "29ecd9d0-4947-4579-bbbc-e93e073154de",
+            "310e0d75-bd74-4bf9-a19a-8537744b8dfb",
+            "4775cb05-8bc4-432f-bc7e-b890e3d404b3",
+            "53617ecb-9e2f-4738-9056-f9c7f7027e6a@f9941",
+            "610c32ee-c9ef-4712-b6cc-90089a43f0d9",
+            "7183d48f-e663-4dd1-9d45-635b5c8805b8@f9941",
+            "73633474-2fa3-42e3-bf51-aec7dfd41bcf@f9941",
+            "7c71c6c5-97ca-4c59-a345-3130106b8e26@f9941",
+            "7ff011ee-4efb-455d-8042-4df9ca7dad13@f9941",
+            "8176ed90-c365-46ab-b173-14ef03ff5aef",
+            "8e3acc08-720a-486c-99b9-51f280ca536e@f9941",
+            "9e209bde-45e4-41cd-a442-0e2dab35ae90",
+            "a6ff28ac-cf8a-40a8-b9fa-a2eed8d8caf0@f9941",
+            "bd1bcaba-bd7d-4a71-b143-997c882383e4",
+            "bd1bcaba-bd7d-4a71-b143-997c882383e4@6c48a",
+            "bd1bcaba-bd7d-4a71-b143-997c882383e4@f9941",
+            "c35c7691-d271-47af-9f1b-b58eb87e52ac",
+            "cb05738c-79ef-47b9-90f9-028b56e65bcb",
+            "cbac5534-793e-4ef0-8a55-38a6cca68502@f9941",
+            "d5c25e21-3de1-47eb-a809-d1d6e4bfb086@f9941",
+            "daadcdaf-a58d-4f50-a85e-84d8ad29618d@f9941",
+            "df353d39-63c2-41d3-b2aa-2d613e2e4e76@f9941",
+            "e84b6ba7-bcc4-4501-b993-c929144d2001@f9941",
+            "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc",
+            "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc@6c48a",
+            "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc@f9941",
+            "f32a852f-d9c1-469e-9dc4-bf0b55f5c992@f9941",
+            "ff034275-f1aa-43da-9f03-7b5044a15d3c@f9941"
+        ]
+    },
+    "versions": {
+        "import": [
+            "0ad6d70cf",
+            "7e83b"
+        ],
+        "native": [
+            "0912ae9f-d682-4a31-991a-044428ed037b",
+            "1dea9",
+            "19d72e9d0",
+            "fed2d",
+            "29ecd9d0-4947-4579-bbbc-e93e073154de",
+            "c4854",
+            "310e0d75-bd74-4bf9-a19a-8537744b8dfb",
+            "c1dd8",
+            "4775cb05-8bc4-432f-bc7e-b890e3d404b3",
+            "dc3a2",
+            "bd1bcaba-bd7d-4a71-b143-997c882383e4",
+            "17df6",
+            "ef58b575-d5bd-4b6b-ac05-6364e90ff8fc",
+            "80162"
+        ]
+    },
+    "redirect": [
+        "28bccbc8-a1e3-4463-b946-3a7f9b38ceae",
+        "0",
+        "46211e9e-8293-4fc8-838a-ede467274141",
+        "0",
+        "4cecde51-d46d-4b20-b02e-e58f063ec56f",
+        "0",
+        "98d92e6a-ef0e-440b-90f0-2d710089cb09",
+        "0",
+        "c566eb82-298f-45ae-8bac-bc602071bd2a@f9941",
+        "0"
+    ],
+    "debug": true,
+    "extensionMap": {
+        ".cconb": [
+            "28bccbc8-a1e3-4463-b946-3a7f9b38ceae",
+            "46211e9e-8293-4fc8-838a-ede467274141",
+            "4cecde51-d46d-4b20-b02e-e58f063ec56f"
+        ]
+    },
+    "hasPreloadScript": true,
+    "dependencyRelationships": {}
+}

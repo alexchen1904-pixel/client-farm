@@ -1,0 +1,1401 @@
+.package {
+	type 0 : integer
+	session 1 : integer
+}
+
+handshake 1 {
+    request {}
+}
+
+get 2 {
+	request {
+		what 0 : string
+	}
+	response {
+		result 0 : string
+	}
+}
+
+heartbeat 3 { # 心跳
+    request { } 
+    response { }
+}
+
+heartbeat_pause 4 {
+    request {
+
+    }
+    response {
+
+    }
+}
+
+heartbeat_resume 5 {
+    request {
+
+    }
+    response {
+        
+    }
+}
+
+.prop { # 道具
+    id 0 : integer
+    quantity 1 : integer
+    quality 2 : integer #乌龟或者龟蛋才有
+    quality_exa 3 : integer
+    prop_kind 4 : integer #1=seed,2=land_ticket,3=fertilizer,9=other
+}
+
+.vector3 { #坐标信息
+    x 0 : integer
+    y 1 : integer
+    z 2 : integer
+}
+
+.user_bio {
+    account_id 0 : integer #  账号id
+    nickname 1 : string # 昵称
+    img_url 2 : string # 头像
+    gender 3 : integer # 性别
+    gold 4 : string  # 金币
+    level 5 : integer # 等级
+    uid 6 : string
+    face_id 7 : integer # 头像id
+    skin 8 : integer
+}
+
+# account_type 描述见 const.accout_type
+login 100 {
+    request {
+        account_type 1 : string # "qq", "wc", "test", "phone", "xiaomi", "oppo", "fastlogin", "xiaomi_com"  
+        openid 2 : string  
+        token 3 : string
+        device_info 4 : string # 设备信息 json格式 
+        # {"os_type" = const.os_type, "brand"="xxx", "IMEI"="", "ChannelId"="xm123456", 
+        #   "androidid":"xxx", "idfa":"ios系统才有的"}
+        appver 5 : string # 客户端版本号 "1.1.1.0930_a"
+        extra 6 : string # 附加信息 json格式
+            # {appstore=true, reconnect=true, reconnect_token='abcd', nickname='xxx' unionid='nil',
+            #  install_source=1, ad_source='xxx', complete_app=true}
+        
+    }
+    response {
+        error_code 0 : integer
+        error_msg 1 : string
+        user_info 2 : string # 登陆成功返回的数据, json格式
+        openid 3 : string
+        token 4 : string
+    }
+}
+
+gm 101 { # 客户端gm
+    request {
+        cmd 0 : string # json string
+    }
+    response {
+        error_code 0 : integer
+        error_msg 1 : string
+        help 2 : string # 当cmd == help 时返回所有支持的gm
+        result 3 : string # json 格式;error_code=100000时popup 表示需要弹出的内容
+        # {total_gold=123, total_diamond=123, total_lottery=123,
+        #  popup= ''}
+    }
+}
+.sign_in_info {
+    id      0 : integer
+    reward      1 : *prop # 奖励
+    is_sign_in      2 : boolean #当天是否签到
+}
+
+req_get_sign_in_info 102 { # 获取签到信息
+    request {
+    }
+    response {
+        error_code      0 : integer
+        day             1 : integer #第几天签到
+        sign_in_info    2 : *sign_in_info
+    }
+}
+
+req_sign_in 103 { # 新手七天签到
+    request {
+        id      0 : integer
+    }
+    response {
+        error_code      0 : integer
+        reward          1 : *prop # 奖励
+        id              2 : integer
+    }
+}
+
+.follow_bio {
+    account_id          0      : integer #  账号id
+    nickname            1      : string # 昵称
+    img_url             2      : string # 头像
+    gender              3      : integer # 性别
+    gold                4      : string  # 金币
+    diamond             5      : integer # 钻石
+    level               6      : integer # 等级
+    vip                 7      : integer # vip
+    signature           8      : string # 个性签名
+    icon_box_id         9      : integer # 头像框id
+    country             10     : integer #国家
+    face_id             11     : integer #头像id
+    farm_exp            12     : integer #农场经验
+    farm_level          13     : integer #农场等级
+    uid                 14     : string
+    CanSteal            15     : integer
+}
+
+req_user_follow 104 { # 关注用户
+    request {
+        follow_id      0 : integer
+        type            1 : integer  # 1=关注 0取消关注
+    }
+    response {
+        error_code      0 : integer
+        follow_id       1 : integer
+        type            2 : integer  # 1=关注 0取消关注
+    }
+}
+
+req_follow_list 105 { # 关注列表
+    request {
+        index           0 : integer      # 页码，1-based
+    }
+    response {
+        error_code      0 : integer
+        follows         1 : *follow_bio  # 当前页关注列表
+        index           2 : integer      # 页码
+        total           3 : integer      # 总关注数
+        page_size       4 : integer      # 每页条数
+    }
+}
+
+.rank_farm_info {
+    rank 0 : integer
+    farm_exp 1 : integer
+    user_bio 2 : follow_bio
+    farm_level 3 : integer
+    is_follow   4 : boolean
+}
+
+req_get_farm_rank 106 { # 农场排行榜
+    request {
+        index      0 : integer   #页码
+        refresh    1 : boolean   #显式刷新陌生人推荐
+    }
+    response {
+        error_code      0 : integer
+        index           1 : integer   #页码
+        len             2 : integer  
+        datas           4 : *rank_farm_info 
+    }
+}
+
+req_backpack_data 107 { # 请求背包数据
+    response {
+        error_code 0 : integer
+        error_msg 1 : string
+        props 2 : *prop
+        fertilizer_cd_end_time 3 : integer # 化肥冷却结束时间（Unix秒），0表示当前无冷却
+    }
+}
+
+
+get_mail_list 112 { # 获取用户邮件列表
+    request {
+    }
+    response {
+        error_code 0 : integer
+        error_msg 1 : string
+        # 邮件列表用s2c 返回 mail_list 
+    }
+}
+
+open_mail 113 { # 打开邮件
+    request {
+        guid 0 : string # 邮件唯一标识 
+    }
+    response {
+        error_code 0 : integer
+        error_msg 1 : string 
+        guid 2 : string #
+    }
+}
+
+take_mail_reward 114 { # 领取邮件奖励 
+    request {
+        guid 0 : string # 邮件唯一标识 
+        flag 1 : integer #客户端标识
+    }
+    response {
+        error_code 0    : integer
+        error_msg 1     : string
+        guid 2          : string # 邮件唯一标识 
+        reward 3        : *prop # 领取成功的奖励(添加到背包中)
+        flag 4 : integer
+    }
+}
+
+register_send_email_verification_code 115 { # 邮箱注册请求发送短信验证码(暂时无邮箱注册功能)
+    request {
+        email 0 : string # 邮箱
+        channel_id   1 : string # 客户端的渠道号
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+###邮箱找回密码
+req_set_email_new_password 116 { 
+    request {
+        email 0 : string # 邮箱
+        sms_code     1 : string # 验证码
+        email_pwd    2 : string # 新密码
+        channel_id   3 : string # 客户端的渠道号
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+
+adopt_by_invite 123 {
+    request {
+        code 0 : string
+    }
+    response {
+        error_code        0 : integer
+        parent_account_id 1 : integer # 绑定上级代理id
+    }
+}
+
+.money_flow_data {
+    change_num 0 : integer
+    after_change 1 : integer
+    mfr 2 : integer
+    createtime 3 : integer
+    template_key 4 : string   # i18n 模板键，客户端按语言包渲染
+    template_args 5 : string  # JSON 模板参数，如 seed_id/land_count/gold_total
+    flow_dir 6 : integer      # 1=收入(绿) 2=支出(红)
+    action_count 7 : integer  # 本聚合条目覆盖的操作次数
+}
+
+req_money_flow 127 {
+    request {
+        money_type 0 : integer
+        idx 1 : integer         # 分页游标（兼容旧版 offset 语义）
+        change_type 2 : integer # 0:所有 1:收入 2:支出
+        query_day 3 : integer   # 目标查询日（Unix 秒），为空默认当天
+        page_size 4 : integer   # 页大小，默认 50，最大 50
+    }
+    response {
+        error_code 0 : integer
+        idx 1 : integer         # 下一页游标
+        flows 2 : *money_flow_data
+        money_type 3 : integer
+        change_type 4 : integer
+        page_size 5 : integer   # 本次生效页大小
+        query_day 6 : integer   # 本次生效查询日（Unix 秒）
+        HasMore 7 : integer     # 1=还有下一页 0=已到底
+    }
+}
+
+.shell_market_flow_data {
+    gem 0 : integer
+    shell 1 : integer
+    account_id 2 : integer
+    createtime 3 : integer
+    mfr 5 : integer
+}
+req_shell_market_flow 130 {
+    request {
+        idx 0 : integer #分页偏移值
+    }
+    response {
+        error_code 0 : integer
+        flows 1 : *shell_market_flow_data
+        idx 2 : integer
+    }
+}
+
+#请求验证码---邮箱
+req_verification_email 131 {
+    request {
+        email        0 : string
+        type         1 : integer # 0=绑定、1=找回密码
+        channel_id   2 : string  # 客户端的渠道号
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+
+# 绑定邮箱
+req_binding_email 135 {
+    request {
+        email        0 : string
+        code         1 : string  #验证码
+        channel_id   2 : string  # 客户端的渠道号
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+
+req_register_account 147 {  # 注册账号
+    request {
+        account     0 : string
+        password    1 : string
+        channel_id  2 : string # 客户端的渠道号
+        deviceid 3 : string
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+
+req_get_promotion_task_reward 171 {  #领取推广任务奖励
+    request {
+        task_id 0 : integer
+    }
+    response {
+        error_code 0 : integer
+        gold     1 : string  # 
+        reward   2 : *prop   # 领取到的道具奖励
+        task_id  3 : integer
+    }
+}
+
+
+req_get_contact_info 175 { #获取玩家联系方式
+    request {
+        account_id       0 : integer   #玩家account id
+    }
+    response {
+        error_code   0 : integer
+        account_id   1 : integer
+        nickname     2 : string # 昵称
+        img_url      3 : string # 头像
+        face_id      4 : integer
+        contact      5 : string # json数据,telegrarn, whatsapp, zalo
+    }
+}
+
+req_update_contact_info 176 { # 修改联系方式
+    request {
+        account_id   0 : integer   #玩家account id
+        contact      1 : *string # telegrarn, whatsapp, zalo照顺序填值，如果没有就“”
+    }
+    response {
+        error_code   0 : integer
+    }
+}
+
+req_get_promotion_info 178 { # 获取自己推广信息
+    request {
+        account_id   0 : integer   #玩家account id
+    }
+    response {
+        error_code        0 : integer
+        agent_level       1 : integer  # 代理等级
+        members_count     2 : integer  # 成员总人数
+        sharing_ratio     3 : integer  # 提成比例
+        profits_today     4 : string   # 今日获得
+        profits_total     5 : string   # 累计获得
+        indirect_profits_today  6 : string  # 间接成员今日获得
+        indirect_profits_total  7 : string  # 间接成员累计获得
+        parent_account_id  8 : integer  # 上级账号
+        parent_nickname    9 : string  # 上级昵称
+        parent_img_url     10 : string # 上级自定义头像
+        parent_face_id     11 : integer # 上级系统头像
+        total_earn_gem     12 : string # 团队赚取宝石数量
+        agent_gold         13 : string # 可使用代理金币
+        recharge_count     14 : integer # 充值用户
+    }
+}
+
+req_get_members_info 179 { # 获取成员推广信息
+    request {
+        account_id   0 : integer   #玩家account id
+        type         1 : integer   # 0=今日；1=昨日；3=全部
+    }
+    response {
+        error_code        0 : integer
+    }
+}
+
+
+
+.special_bet_data {
+    last_rank_id        0 : integer
+    bet_area            1 : integer
+    bet_score           2 : string
+    nickname            3 : string
+}   
+
+req_battle_royale_enter 185 { #请求进入龟龟大淘沙
+    request {
+    }
+    response {
+        error_code          0 : integer
+        gold                1 : string
+        nickname            2 : string
+        last_rank_id        3 : integer
+        bet_area            4 : integer
+        bet_score           5 : string
+        area_bet_score      6 : *string
+        status              7 : integer
+        special_bet         8 : *special_bet_data
+        status_end_time     9 : integer
+    }
+}
+
+req_battle_royale_area_bet 186 { #区域下注
+    request {
+        bet_area            0 : integer
+        bet_score           1 : string   
+    }
+    response {
+        error_code          0 : integer
+        bet_area            1 : integer
+        bet_score           2 : string
+    }
+}
+
+req_battle_royale_exit 187 { 
+    request {
+    }
+    response {
+        error_code          0 : integer
+    }
+}
+
+.game_record_data {
+    game_num        0 : integer
+    lost_area       1 : integer
+}   
+
+req_battle_royale_game_record 188 { #游戏记录
+    request {
+    }
+    response {
+        error_code          0 : integer
+        game_record1        1 : *integer #近100期统计
+        game_record2        2 : *game_record_data #近10期统计
+    }
+}
+
+req_battle_royale_user_record 189 { #游戏记录个人参与
+    request {
+    }
+    response {
+        error_code          0 : integer
+        sum_bet             1 : string #总下注
+        sum_score           2 : string #总获得
+    }
+}
+
+req_modify_user_info 190 {
+    request {
+        face_id        0 : integer   # 系统头像id
+        nickname       1 : string    #  昵称
+        phone_number   2 : string    #  手机号码
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+req_battle_royale_rank 194 {
+    request {
+        rank_id 0 : integer
+    }
+    response {
+        error_code 0 : integer
+        rank_id 1 : integer
+        present_ranking 2 : integer
+        present_score 3 : integer
+    }
+}
+
+.task_promotion_item { # 推广任务完成情况
+    id     0 : integer
+    count  1 : string  # 完成数量
+    status 2 : integer # 0进行中 1已完成 2已领取
+}
+
+.task_promotion_info { # 推广任务内容
+    id          0 : integer
+    total_value 1 : string # 累计数量
+    reward      2 : string # 奖励
+}
+
+req_promotion_task_reward_log 196 {  #推广任务奖励记录
+    request {
+    }
+    response {
+        error_code 0 : integer
+        reward    1 : integer             # 待领取奖励
+        task_data 2 : *task_promotion_item # 完成情况
+        task_info 3 : *task_promotion_info # 任务内容
+    }
+}
+
+.gem_flow_data {
+    change_num 0 : integer
+    createtime 1 : integer
+    mfr 2 : integer
+}
+req_store_gem_flow 198 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+        flows 1 : *gem_flow_data
+    }
+}
+
+req_mall_buy_shells_log 200 { # 请求商场贝壳购买日志
+    request {
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+req_upload_head_url 202 {
+    request {
+        suffix 0 : string
+        md5_name 1 : string
+    }
+    response {
+        error_code 0 : integer
+        sign_url 1 : string
+        file_name 2 : string
+    }
+}
+
+req_set_head_img 203 {
+    request {
+        file_name 0 : string
+    }
+    response {
+        error_code 0 : integer
+        img_url 1 : string
+    }
+}
+
+req_transaction_zec 205 {
+    request {
+        type    0 : integer # 1=买入 2=卖出
+        num     1 : integer # 数量
+    }
+    response {
+        error_code  0 : integer
+        type        1 : integer # 1=买入 2=卖出
+        num         2 : integer # 数量
+        zec_sum     3 : integer
+        gem         4 : string
+    }
+}
+
+req_zec_info 206 {
+    request {
+    }
+    response {
+        error_code                  0 : integer
+        today_zec_price             1 : integer # 当前价格
+        yesterday_zec_price         2 : integer # 昨日价格
+        transaction                 3 : integer   #成交量
+        zec_total_scale             4 : integer  #zec总规模
+        yesterday_profit            5 : integer  #昨日盈亏
+        sum_profit                  6 : integer  #总盈亏
+        user_zec                    7 : integer # 自己的zec数量
+        today_zec                   8 : integer # 今日买入数量
+        status                      9 : integer # 状态 
+    }
+}
+
+req_zec_record 207 {
+    request {
+    }
+    response {
+        error_code             0 : integer
+    }
+}
+
+req_user_zec_record 208 {
+    request {
+    }
+    response {
+        error_code             0 : integer
+    }
+}
+
+req_agent_achievement_rank 209 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+req_delete_mail 210 {
+    request {
+        guid 0 : string
+    }
+    response {
+        error_code 0 : integer
+        guid 1 : string
+    }
+}
+
+req_payment_agent_trans 211 { #代理佣金请求代付
+    request {
+        amount 0 : integer #元
+        account_name 1 : string #账号名称
+        account_no 2 : string #账号
+        bank_code 3 : string #银行代号
+        pay_sdk_type 4 : integer #代付的平台
+        bank_name 5 : string #银行名称(777需要)
+        mch_idx 6 : integer #商家索引(有多个商家时候需要传，从1开始)
+    }
+    response {
+        error_code        0 : integer
+        balance           1 : string #当前还有余额
+        deduction_balance 2 : string #消耗的金币
+    }
+}
+
+req_trans_gold 212 { #可提现金额
+    request {
+
+    }
+    response {
+        error_code        0 : integer
+        trans_gold           1 : string #
+    }
+}
+
+
+
+req_invite_acvivity_info 214 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+        id 1 : integer
+        type 2 : integer
+        step 3 : integer
+        reward 4 : *integer
+        steps 5 : *integer
+        is_finish 6 : boolean
+        agent_num 7 : integer
+        max_num 8 : integer
+        is_recv 9 : integer
+        is_help 10 : integer
+        pay_amount 11 : integer
+        need_pay_amount 12 : integer
+    }
+}
+
+req_invite_spin 215 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+        step 1 : integer
+        num 3 : integer #获的奖励
+        type 4 : integer
+        reward 5 : *integer
+        steps 6 : *integer
+        pre_id 7 : integer
+        pre_step 8 : integer
+        id 9 : integer
+    }
+}
+
+req_invite_agent_num 216 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+        agent_num 1 : integer
+        pay_amount 2 : integer
+    }
+}
+
+req_invite_help 217 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+req_invite_recv 218 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+        add_gem 1 : integer
+    }
+}
+
+req_bind_agent 219 {
+    request {
+        code 0 : string
+    }
+    response {
+        error_code 0 : integer
+
+    }
+}
+
+req_payment_order 220 { # 请求签名后的订单信息
+    request {
+        pay_sdk_type 0 : integer # 支付的SDK 类型 const.pay_sdk_type
+        out_trade_no 1 : string # 预创建的订单号(在业务模块里返回给前端了)
+        pay_mode 2 : integer # 支付模式 const.pay_mode
+        extra 3 : string # json 格式，额外字段 
+                # {"pay_platform":const.pay_platform, "clinet_ip":"127.0.0.1"}
+    }
+    response {
+        error_code 0 : integer
+        order_info 1 : string # 根据pay_sdk_type 返回生成订单需要的参数(json)
+        product_id 2 : string # 产品ID
+    }
+}
+
+
+req_payment_trans 221 { #请求代付
+    request {
+        amount 0 : integer #元
+        account_name 1 : string #账号名称
+        account_no 2 : string #账号
+        bank_code 3 : string #银行代号
+        pay_sdk_type 4 : integer #代付的平台
+        bank_name 5 : string #银行名称(777需要)
+        mch_idx 6 : integer #商家索引(有多个商家时候需要传，从1开始)
+        extra 7 : string #json格式，方便后续扩展
+    }
+    response {
+        error_code 0 : integer
+        now_gold    1  : string
+        deducted_gold 2 : string #扣除的金币
+    }
+}
+
+.bank_info { #银卡信息
+    bank_code 0 : string #银行代号
+    account_no 1 : string #银行卡号
+    account_name 2 : string #账号名称
+    extra 3 : string #扩展字段
+    idx 4 : integer #绑定的索引
+}
+
+req_bank_info 222 { #请求银行卡信息
+    request {
+    }
+    response {
+        error_code 0 : integer
+        banks 1 : *bank_info
+    }
+}
+
+req_save_bank_info 223 { #请求保存银行卡信息
+    request {
+        bank_code 0 : string #银行代号
+        account_no 1 : string #银行卡号
+        account_name 2 : string #账号名称
+        extra 3 : string #扩展字段
+        idx 4 : integer #绑定的索引
+    }
+    response {
+        error_code 0 : integer
+        bank_code 1 : string #银行代号
+        account_no 2 : string #银行卡号
+        account_name 3 : string #账号名称
+        extra 4 : string #扩展字段
+        idx 5 : integer #绑定的索引
+    }
+}
+
+###修改密码
+req_modify_password 224 { 
+    request {
+        old_pwd     0 : string # 旧密码
+        new_pwd     1 : string # 新密码
+        channel_id  2 : string # 客户端的渠道号
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+req_set_guide 225 {
+    request {
+        id 0 : integer
+    }
+    response {
+        error_code 0 : integer
+        id 1 : integer
+        gold 2 : integer
+    }
+}
+
+req_offline_pay 226 {
+    request {
+       id   0 : integer  #支付商id
+       pay_channle_id 1 : integer  #支付渠道
+       amount    2 : integer   # 支付金额
+       goods_id  3 : integer   # 商品ID
+       prop_type  4 : integer   # 道具类型 2宝石 3贝壳
+    }
+    response {
+        error_code        0 : integer
+        order_info    1 : string
+        url 2: string #钱包余额不足，会返回地址
+    }
+}
+
+req_cd_key_reward 227 { # 礼包码奖励
+    request {
+        key_code 0 : string
+    }
+    response {
+		error_code      0   : integer		# 错误码
+        rewarded        1   : *prop
+    }
+}
+
+req_pay_trans_record 228 { #代付记录
+    request {
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+
+req_oneapi_game_url 231 {
+    request {
+        game_code 0 : string #游戏代码
+        language 1 : string
+        platform 2 : string #web / H5
+        lobby_url 3 : string
+    }
+    response {
+        error_code 0 : integer
+        game_code 1 : string
+        game_url 2 : string
+    }
+}
+
+req_oneapi_terminate 232 {
+    request {
+
+    }
+    response {
+        error_code 0 : integer
+    }
+}
+
+req_buy_gift 233 {
+    request {
+       pay_sdk_type   0 : integer  #
+       amount    1 : integer   # 支付金额
+       gift_id  2 : integer   # 礼包ID
+    }
+    response {
+        error_code        0 : integer
+        order_info    1 : string
+        url 2: string #钱包余额不足，会返回地址
+    }
+}
+
+
+################### farm game start
+.land_info {
+    id             0 : integer # 土地ID
+    level          1 : integer # 级别
+    food_id        2 : integer # 菜id
+    begin_time     3 : integer # 开始时间
+    end_time       4 : integer # 结束时间
+    output_score   5 : integer # 产出积分
+    valid_score    6 : integer # 可收取有效积分
+    can_steal      7 : integer  # 能否偷取
+    state          8 : integer # 土地状态 0=未开垦，1=开垦待播种，2=没成熟,3=已成熟等收割，4=已收割待翻土
+    unique_id      9 : string  # 唯一id，播种时生成，收割后清除
+    enabled        10 : integer # 土地是否开放 1=开放 0未开放
+}
+
+req_farm_user_info 234 {  # farm game 获取玩家农场信息(用于去别人家时，自己的登陆后自动推送)
+    request {
+        account_id  0 : integer #  账号id
+    }
+    response {
+        error_code      0 : integer # 错误码
+        score           1 : string  # 金币
+        exp             2 : string  # 经验
+        nickname        3 : string  # 昵称
+        img_url         4 : string  # 头像URL
+        face_id         5 : integer # 头像ID
+        level           6 : integer # 等级
+        account_id      7 : integer #  账号id
+        left_quota      8 : integer # 剩余偷取次数
+    }
+}
+
+req_farm_open_up 235 {  # farm 开拓土地
+    request {
+        land_id       0 : integer # 土地id
+    }
+    response {
+        error_code        0 : integer   # 错误码
+        land_id           1 : integer   # 开拓土地id
+        exp               2 : string  # 最新农场经验
+        cost_gold         3 : integer    # 消耗金币
+    }
+}
+
+req_farm_upgrade_land 236 {  # farm 升级土地
+    request {
+        land_id       0 : integer # 土地id
+    }
+    response {
+        error_code        0 : integer   # 错误码
+        land_id           1 : integer   # 升级土地id
+        cost_gold         2 : string    # 消耗金币
+        exp               3 : string    # 最新农场经验
+        level             4 : integer   # 最新土地等级
+    }
+}
+
+req_farm_ploughing 237 {  # farm 犁田土地
+    request {
+        land_id       0 : integer # 土地id
+    }
+    response {
+        error_code        0 : integer # 错误码
+        land_id           1 : integer # 犁田土地id
+        exp               2 : string  # 最新农场经验
+    }
+}
+
+req_farm_sell_land 238 {  # farm game 农场卖地
+    request {
+        id         0 : *integer    # 地ID
+        type       1 : integer     # 0=地；预留参数
+    }
+    response {
+        error_code      0 : integer # 错误码
+        score           1 : string  # 得到金币
+        exp             2 : string  # 最新农场经验
+        land_list       3 : *land_info # 土地列表
+        add_gold        4 : integer    # 增加金币
+    }
+}
+
+req_farm_sow 239 {  # farm 播种
+    request {
+        land_id     0 : integer   # 土地ID
+        food_id     1 : integer   # 菜ID
+    }
+    response {
+        error_code     0 : integer # 错误码       
+        land_info      1 : land_info # 新土地信息
+        cost_gold      2 : integer    # 消耗金币
+        food_id        3 : integer   # 菜ID
+        exp            4 : string  # 最新农场经验
+    }
+}
+
+req_farm_pick 240 {  # farm game采摘
+    request {
+        land_id   0 : integer # 土地id
+        uid       1 : string # 目标账号uid
+    }
+    response {
+        error_code        0 : integer # 错误码
+        win_score         1 : integer # 获取积分
+        bite_or_no        2 : integer # 是否被咬
+        exp               3 : string  # 最新农场经验
+        land_info         4 : land_info # 土地信息
+        rward             5 : *prop   #奖励
+        add_gold          6 : integer    # 增加金币
+        uid               7 : string # 目标账号uid
+        left_quota        8 : integer # 剩余偷取次数
+    }
+}
+
+.food_info {
+    id                 0 : integer # 菜(道具)ID
+    name               1 : string  # 名字
+    prop_type          2 : integer # 类别1=种子，2=道具
+    need_land          3 : integer # 需要的地等级
+    price              4 : string  # 价格
+    fruit_count        5 : integer # 产出果实数量
+    fruit_value        6 : integer # 单个果实价值
+    max_loss_count     7 : integer # 最大被偷偷次数
+    single_loss_fruit  8 : integer # 单次损失果实数量
+    arrested           9 : integer # 逮捕百分比
+    fine               10 : integer # 罚款
+    thief_score        11 : integer # 小偷携带分数
+    maturation_cycle   12 : integer # 成熟周期（秒）
+    add_exp            13 : integer # 经验值
+}
+
+req_farm_shop_info 241 {  # farm 获取商店信息
+    request {
+    }
+    response {
+        error_code        0 : integer # 错误码
+        food              1 : *food_info # 物品
+    }
+}
+
+req_farm_buy 242 {  # farm购买种子
+    request {
+       prop_id   0 : integer # 购买道具ID
+       count     1 : integer # 购买数量
+    }
+    response {
+        error_code        0 : integer # 错误码
+        cost_gold         1 : integer    # 消耗金币
+        prop_id   2 : integer # 购买道具ID
+        count     3 : integer # 购买数量
+    }
+}
+
+req_farm_sell_all_land_info 243 {  # farm 资产出售总览
+    request {
+    }
+    response {
+        error_code                0 : integer # 错误码
+        total_land_cost           1 : string  # 膨胀基准成本 = 所有土地开垦+升级费用和（用于膨胀种子显隐阈值，旧字段语义固定，禁止重定义）
+        capital_protect_rate      2 : string  # 本金保护比例，如 0.8
+        capital_protect_value     3 : string  # 本金保护金额 = capital_protect_base_cost * 比例
+        total_inflate_earned      4 : string  # 已产出总收益（累计利润）
+        sell_total_value          5 : string  # 当前可出售总额
+        can_sell                  6 : integer # 1=可卖 0=不可卖
+        capital_protect_base_cost 7 : string  # 本金保护基准成本 = 所有土地升级费用和（不含开垦成本，用于卖地本金保护计算）
+    }
+}
+
+req_farm_sell_all_land 244 {  # farm 一键出售全部土地
+    request {
+    }
+    response {
+        error_code      0 : integer # 错误码
+        score           1 : string  # 得到金币
+        exp             2 : string  # 最新农场经验
+        land_list       3 : *land_info # 土地列表
+        add_gold        4 : integer    # 增加金币
+    }
+}
+
+
+req_farm_massage 245 {  # 请求农场消息内容
+    request {
+    }
+    response {
+        error_code    0 : integer # 错误码
+    }
+}
+
+req_farm_bind_agent 246 {  # 绑定上级代理
+    request {
+       agent_accid   0 : integer # 购买道具ID
+
+    }
+    response {
+        error_code    0 : integer # 错误码
+    }
+}
+
+################### farm game end
+req_server_time 247 { # 请求服务器时间
+    request {
+        client_time 0 : integer # 客户端时间
+    }
+
+    response {
+        error_code 0 : integer
+        client_time 1 : integer
+        server_time 2 : integer
+    }
+}
+
+req_farm_buy_cow 248 {
+    request {
+    }
+    response {
+        error_code 0 : integer
+        id 1 : integer
+        last_time 2 : integer
+        cost_gold 3 : integer
+    }
+}
+
+req_farm_receive 249 {
+    request {
+        type 0 : integer
+        id 1 : integer
+    }   
+    response {
+        error_code 0 : integer
+        id 1 : integer
+        last_time 2 : integer
+        add_gold 3 : integer
+    }
+}
+
+req_farm_sell_cow 250 {
+    request {
+        num 0 : integer
+    }
+    response {
+        error_code 0 : integer
+        add_gold 1 : integer
+        ids 2 : *integer
+    }
+}
+
+req_commission_overview 251 {
+    request {
+    }
+    response {
+        error_code 0 : integer
+        error_msg 1 : string
+        uid 2 : integer # 佣金总览顶部展示编号，当前语义为 game_id
+        total_farming_commission 3 : string
+        today_all_commission 4 : string
+        withdrawable_amount 5 : string
+        today_upgrade_preview 6 : string
+        today_gamble_preview 7 : string
+        yesterday_all_commission 8 : string
+        today_date 9 : string
+        today_reclamation_preview 10 : string
+    }
+}
+
+.commission_daily_item {
+    summary_date   0 : string  # YYYY-MM-DD
+    total_amount   1 : string  # 当日总佣金
+    settled_amount 2 : string  # 已入账金额
+    pending_amount 3 : string  # 未入账金额
+    status         4 : string  # "settled" | "pending"
+    reclamation_amount 5 : string # 开垦返佣金额
+    upgrade_amount 6 : string # 升级返佣金额
+    gamble_sow_amount 7 : string # 博弈播种返佣金额
+}
+
+req_commission_daily_list 252 {
+    request {
+        month 0 : string  # 查询月份，格式 YYYY-MM
+    }
+    response {
+        error_code 0 : integer
+        error_msg  1 : string
+        month      2 : string  # 实际查询月份
+        items      3 : *commission_daily_item
+        month_total 4 : string # 指定月份佣金总额
+    }
+}
+
+.commission_team_member_item {
+    member_uid          0 : integer # 成员展示编号，当前语义为 game_id
+    nickname            1 : string  # 成员昵称
+    avatar              2 : string  # 成员头像
+    joined_date         3 : string  # 加入日期 YYYY-MM-DD
+    commission_amount   4 : string  # 成员累计返佣贡献
+    reclamation_amount  5 : string  # 开垦返佣金额
+    upgrade_amount      6 : string  # 升级返佣金额
+    gamble_sow_amount   7 : string  # 博弈播种返佣金额
+    face_id             8 : integer # 头像id
+}
+
+req_commission_team_members 253 {
+    request {
+        idx         0 : integer # 游标偏移（默认0）
+        page_size   1 : integer # 页大小，默认30，最大30
+        member_uid  2 : integer # 按成员展示编号精确搜索（优先 game_id，兼容旧 uid 过渡）
+        query_date  3 : string  # 查询日期 YYYY-MM-DD，空=全部
+        sort_field  4 : integer # 排序字段：0=佣金（默认） 1=加入时间
+        sort_order  5 : integer # 排序方向：0=DESC（默认） 1=ASC
+    }
+    response {
+        error_code  0 : integer
+        error_msg   1 : string
+        idx         2 : integer # 下一游标
+        page_size   3 : integer # 本次返回条数
+        has_more    4 : integer # 是否还有更多：1=有 0=无
+        items       5 : *commission_team_member_item
+    }
+}
+
+req_commission_withdraw 254 {
+    request {
+    }
+    response {
+        error_code 0 : integer
+        error_msg  1 : string
+        gold       2 : integer
+    }
+}
+
+req_farm_pick_all 255 {  # farm 本人一键收割全部成熟作物
+    request {
+    }
+    response {
+        error_code      0 : integer # 错误码
+        win_score       1 : integer # 本次总收益
+        exp             2 : string  # 最新农场经验
+        land_list       3 : *land_info # 本次已收割土地
+        add_gold        4 : integer # 增加金币
+    }
+}
+
+req_farm_steal_all 256 {  # farm 去别人家一键偷取全部可偷作物
+    request {
+        uid             0 : string  # 目标账号uid
+    }
+    response {
+        error_code      0 : integer # 错误码
+        uid             1 : string  # 目标账号uid
+        win_score       2 : integer # 本次总收益
+        land_list       3 : *land_info # 本次成功偷取后需要刷新的土地列表
+        add_gold        4 : integer # 增加金币
+        used_quota      5 : integer # 本次消耗额度
+        left_quota      6 : integer # 剩余偷取额度
+    }
+}
+
+req_farm_use_fertilizer 257 {  # farm 使用化肥（通用道具能力）：按 land_id 升序作用于本人未成熟膨胀种子土地
+    request {
+        prop_id         0 : integer # 化肥道具ID
+    }
+    response {
+        error_code      0 : integer # 错误码
+        prop_id         1 : integer # 化肥道具ID
+        reduce_seconds  2 : integer # 化肥配置减少的秒数
+        cd_end_time     3 : integer # 冷却结束时间（Unix秒）
+        land_list       4 : *land_info # 本次按顺序命中且被刷新的土地列表（用于刷新客户端状态）
+        left_quantity   5 : integer # 本次动作完成后的剩余化肥数量
+    }
+}
+
+.commission_config_item {
+    action_type 0 : string  # 佣金动作类型 reclamation/upgrade/gamble_sow
+    rate_bp     1 : integer # 返佣比例，单位 bp
+    enabled     2 : integer # 1=启用 0=停用
+}
+
+req_commission_config 258 {
+    request {
+    }
+    response {
+        error_code 0 : integer
+        error_msg  1 : string
+        items      2 : *commission_config_item
+    }
+}
+
+.farm_team_panel_self_info {
+    uid        0 : string # 当前玩家 uid
+    nickname   1 : string # 当前玩家昵称
+    avatar     2 : string # 当前玩家头像
+    face_id    3 : integer # 头像id
+}
+.farm_team_preview_member {
+    uid        0 : string  # 直属下级 uid
+    nickname   1 : string  # 昵称
+    avatar     2 : string  # 头像
+    farm_level 3 : integer # 农场等级
+    face_id    4 : integer # 头像id
+}
+req_farm_team_panel 259 {  # farm 我的队伍面板
+    request {
+    }
+    response {
+        error_code                 0 : integer
+        self_info                  1 : farm_team_panel_self_info
+        team_preview               2 : *farm_team_preview_member
+        claimable_fertilizer_total 3 : integer # 当前可领取化肥总数量
+        team_preview_refresh_at    4 : integer # 队伍预览建议刷新时间（Unix 秒）
+    }
+}
+
+req_customer_service_config 260 {  # farm 客服配置查询
+    request {
+        # 空请求：按当前登录态返回客服跳转地址与渠道配置
+    }
+    response {
+        error_code          0 : integer # 错误码
+        error_msg           1 : string  # 错误信息
+        redirect_url        2 : string  # 客服跳转地址
+        channel_config_json 3 : string  # 渠道配置原始 JSON 字符串
+    }
+}
+
+req_farm_fund_page 261 {  # farm 资金页查询
+    request {
+        # 空请求：按当前登录态返回资金页展示数据
+    }
+    response {
+        error_code 0 : integer # 错误码
+        remaining_virtual_pool_balance 1 : integer # 当前展示型虚拟奖池剩余余额（弱实时快照）
+        total_like_count 2 : integer # 当前总点赞数（弱实时原始快照值）
+        liked_today 3 : integer # 今日是否已点赞：1=已点赞 0=未点赞（实时态）
+        self_like_pending 4 : integer # 当前玩家本次点赞是否尚未并入 total_like_count：1=待合入 0=已合入/未点赞
+    }
+}
+
+req_farm_fund_page_like 262 {  # farm 资金页点赞
+    request {
+        # 空请求：按当前登录态提交当日点赞
+    }
+    response {
+        error_code 0 : integer # 错误码
+        remaining_virtual_pool_balance 1 : integer # 当前展示型虚拟奖池剩余余额（弱实时快照）
+        total_like_count 2 : integer # 当前总点赞数（弱实时原始快照值）
+        liked_today 3 : integer # 今日是否已点赞：1=已点赞 0=未点赞（点赞成功后应立即为 1）
+        self_like_pending 4 : integer # 当前玩家本次点赞是否尚未并入 total_like_count：1=待合入 0=已合入/未点赞
+    }
+}
+
+req_user_follow_batch 263 { # 批量关注/取关用户
+    request {
+        follow_ids      0 : *integer
+        type             1 : integer  # 1=关注 0=取消关注
+    }
+    response {
+        error_code      0 : integer
+    }
+}
+
+req_farm_open_up_batch 264 {  # farm 批量使用土地卷开垦
+    request {
+    }
+    response {
+        error_code     0 : integer   # 错误码
+        open_ids       1 : *integer  # 开垦成功的土地 ID 列表
+        exp            2 : string    # 最新农场经验
+        ticket_used    3 : integer   # 消耗的土地卷数量
+    }
+}

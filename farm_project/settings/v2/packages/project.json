@@ -1,0 +1,17 @@
+{
+  "__version__": "1.0.6",
+  "script": {
+    "sortingPlugin": [
+      "29463589-a8cf-4ff2-b930-7cfb70f94c7d"
+    ]
+  },
+  "general": {
+    "designResolution": {
+      "width": 1080,
+      "height": 1920,
+      "fitHeight": false,
+      "fitWidth": true
+    }
+  },
+  "custom_joint_texture_layouts": []
+}

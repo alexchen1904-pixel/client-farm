@@ -1,0 +1,46 @@
+---
+description: GameFrame 框架层开发规范。编辑网络、Model、UI 管理、配置、事件定义时适用。
+globs: assets/GameFrame/**
+alwaysApply: false
+---
+
+# GameFrame 规范
+
+改前读 `assets/GameFrame/AGENTS.md`。
+
+## 访问约定
+
+- 框架能力：`oops.log` / `oops.net` / `oops.ui` / `oops.message` / `oops.config` / `oops.login` / `oops.bag`
+- Farm 数据：`FarmModel.inst`（不在 oops 上）
+- 任务数据：`ShareModel.inst`
+- 避免 GameFrame ↔ Farm 循环 import；Farm 可 import GameFrame，GameFrame 尽量不 import Farm
+
+## Model / 网络
+
+1. View 发请求：`XxxModel.inst.req*()` 或 `oops.net.sendData` 仅出现在 Model 内
+2. 新协议：Model c2s handler → 更新缓存 → `dispatchEvent(NetEvt)` → Panel `onInitEvent`
+3. **一个协议名只在一个 Model 注册一个 handler**（NetMgr 约定）
+4. 改 c2s 时检查：成功/失败是否都应 dispatch；login 金币/经验是否在 Model 层已更新
+
+## 事件
+
+- 禁止改 `NetEvt` / `InterEvt` / `EventMessage` 已有字符串
+- 新增 NetEvt：grep 确认无重复；在需要刷新的 Panel 注册
+- Panel 用 `this.on(NetEvt.xxx, handler, this)`；`hide()` → `destroy()` 时 `GameComponent.onDestroy` 清理监听
+
+## UI
+
+- 新 UI：`UIDef` + prefab + BasePanel 子类
+- 打开：`oops.ui.showUI(UIDef.xxx, args)`；关闭：`hideUI` 或 panel.close()
+- UI 逻辑放 onShow；网络回调放 onInitEvent 的 handler
+
+## 配置
+
+- 静态表改 JSON + Config 类；不要硬编码 magic number 替代配置
+- 多语言 key 在 `Json/Language/`，列表项可能需手动 refresh（见 FarmTaskListItem）
+
+## 改完自检
+
+- [ ] grep 协议名与 NetEvt 全项目引用
+- [ ] 登录 → 进农场 → 相关功能（最小路径）
+- [ ] 若动 NetMgr/LoginModel：对照 `docs/agent/testing/reconnect-manual-test.md`

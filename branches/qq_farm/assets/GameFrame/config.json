@@ -1,0 +1,33 @@
+{
+    "config": {
+        "version": "1.0.0",
+        "package": "My Farm",
+        "localDataKey": "team_game_farm",
+        "localDataIv": "framework",
+        "httpServer": "https://api.team.game/api/v1/farm/server-address-config",
+        "websocketServer": "wss://farmserver.team.game/ws",
+        "httpServerTest": "https://test-api.team.game/api/v1/farm/server-address-config",
+        "websocketServerTest": "wss://test-farmserver.team.game/ws",
+        "httpTimeout": 10000,
+        "frameRate": 60,
+        "currency": "₹",
+        "channel": 2,
+        "serverTest": false
+    },
+    "language": {
+        "type": [
+            "en"
+        ],
+        "path": {
+            "json": "Json/Language",
+            "texture": "language/texture",
+            "spine": ""
+        }
+    },
+    "bundle": {
+        "enable": false,
+        "server": "http://localhost:8083/assets/bundle",
+        "name": "GameFrame",
+        "version": ""
+    }
+}

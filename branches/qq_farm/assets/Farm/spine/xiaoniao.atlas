@@ -1,0 +1,68 @@
+xiaoniao.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ying1
+  rotate: false
+  xy: 2, 24
+  size: 64, 58
+  orig: 84, 84
+  offset: 10, 25
+  index: -1
+ying2
+  rotate: false
+  xy: 76, 54
+  size: 66, 52
+  orig: 84, 84
+  offset: 7, 25
+  index: -1
+ying3
+  rotate: false
+  xy: 88, 108
+  size: 74, 41
+  orig: 84, 84
+  offset: 1, 24
+  index: -1
+ying4
+  rotate: true
+  xy: 209, 25
+  size: 62, 42
+  orig: 84, 84
+  offset: 8, 8
+  index: -1
+ying5
+  rotate: false
+  xy: 144, 37
+  size: 63, 50
+  orig: 84, 84
+  offset: 8, 0
+  index: -1
+ying6
+  rotate: false
+  xy: 68, 2
+  size: 62, 50
+  orig: 84, 84
+  offset: 10, 0
+  index: -1
+ying7
+  rotate: false
+  xy: 2, 84
+  size: 72, 27
+  orig: 84, 84
+  offset: 1, 23
+  index: -1
+ying8
+  rotate: false
+  xy: 2, 113
+  size: 84, 36
+  orig: 84, 84
+  offset: 0, 25
+  index: -1
+ying9
+  rotate: false
+  xy: 164, 89
+  size: 70, 60
+  orig: 84, 84
+  offset: 3, 24
+  index: -1

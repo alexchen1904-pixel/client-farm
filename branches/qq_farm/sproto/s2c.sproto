@@ -1,0 +1,563 @@
+.package {
+	type 0 : integer
+	session 1 : integer
+}
+
+heartbeat 1 {
+}
+
+s2c_test 2 {
+    request {}
+}
+
+.prop { # 道具
+    id 0 : integer
+    quantity 1 : integer
+	add_time 2 : integer
+    quality 3 : integer #乌龟或者龟蛋才有
+    quality_exa 4 : integer
+}
+
+.vector3 { #坐标信息
+    x 0 : integer
+    y 1 : integer
+    z 2 : integer
+}
+
+.player {
+    uid 0 : string
+    nickname 1 : string
+    headurl 2 : string
+    camp 3 : integer
+}
+
+.user_bio {
+    account_id 0 : integer #  账号id
+    nickname 1 : string # 昵称
+    img_url 2 : string # 头像
+    gender 3 : integer # 性别
+    gold 4 : string  # 金币
+    level 5 : integer # 等级
+    uid 6 : string
+    face_id 7 : integer # 头像id
+}
+
+kick_user 9 { # 玩家将被踢下线
+    request {
+        reason 0 : integer # 被踢原因(const.kick_user_reason)
+    }
+}
+
+user_level_up 10 { # 用户升级
+    request {
+        level 0 : integer # 等级
+    }
+}
+
+.follow_bio {
+    account_id          0      : integer #  账号id
+    nickname            1      : string # 昵称
+    img_url             2      : string # 头像
+    gender              3      : integer # 性别
+    gold                4      : string  # 金币
+    diamond             5      : integer # 钻石
+    level               6      : integer # 等级
+    vip                 7      : integer # vip
+    signature           8      : string # 个性签名
+    icon_box_id         9     : integer # 头像框id
+    country             10     : integer #国家
+    face_id             11     : integer #头像id
+    farm_exp            12     : integer #农场经验
+    farm_level          13     : integer #农场等级
+    uid                14 : string
+    CanSteal           15 : integer
+}
+
+follow_list 11 {
+    request {
+        follows     0 : *follow_bio # 关注列表
+        is_end      1 : boolean # 是否发送完
+        is_start    2 : boolean # 是否开始
+    }
+}
+
+.rank_farm_info {
+    rank 0 : integer
+    farm_exp 1 : integer
+    user_bio 2 : follow_bio
+    farm_level 3 : integer
+}
+sync_farm_rank_list 12 {
+    request {
+        datas 0 : *rank_farm_info
+        action 1 : integer
+        idx 2 : integer
+    }
+}
+
+.mail {
+    id 0 : integer # 邮件id (邮件奖励配置.xls 里的id或网站后台自定义id>10000)
+    guid 1 : string # 邮件唯一标识
+    type 2 : integer # 邮件类型(const.mail_type)
+    title 3 : string # 标题
+    content 4 : string # 内容
+    reward 5 : *prop # 邮件里的奖励
+    create_time 6 : integer # 创建时间 
+    state 7 : integer # 邮件状态（const.mail_state)
+    expire_time 8 : integer # 邮件过期时间
+    from_account_id 9 : integer #  账号id（好友邮件发送者的账号id）
+    from_uid 10 : string
+}
+
+mail_list 13 {
+    request {
+        mails 0 : *mail # 邮件列表
+        action 1 : integer #0:默认 idx为0标识开始，非0为后续 1:结束 2:新增加
+        idx 2 : integer
+    }
+}
+
+.rank_user_info {
+    score 0 : integer
+    rank 1 : integer
+    user_bio 2 : user_bio
+    gen 3 : integer
+    quality 4 : integer
+    id 5 : integer
+    fight 6 : integer
+}
+sync_rank_list 15 {
+    request {
+        datas 0 : *rank_user_info
+        action 1 : integer
+        idx 2 : integer
+        rank_id 3 : integer
+    }
+}
+
+sync_player_prop 20 {
+    request {
+        gem 0 : integer
+        shell 1 : integer
+        mfr 2 : integer
+    }
+}
+
+.member_item {
+    account_id 0 : integer
+    nickname 1 : string # 昵称
+    img_url  2 : string # 头像
+    face_id  3 : integer # 系统头像id
+    join_time 4 : integer # 加入时间
+    profits   5 : string   # 直属获得
+    indirect_profits 6 : string   # 间接成员获得
+}
+push_promotion_info 22 {  # 推送成员推广信息
+    request {
+        type          0 : integer # 0=今日；1=昨日；3=全部
+        clear_list    1 : integer  # 清空列表再插入数据
+        data          2 : *member_item
+    }
+}
+
+.task_promotion_item {
+    id         0 : integer # 任务ID；客户端需结合本地配置查标题/描述
+    count      1 : string # 当前累计进度，不是目标值；例如当前充值金额、当前登录人数、当前完成次数
+    status     2 : integer # 任务状态：0=未完成 1=可领取 2=已领取
+    task_type  3 : integer # 任务类型：1=一次性任务(once) 2=日任务(daily)
+    sort_order 4 : integer # 服务端配置的排序真值；客户端应按此排序，不应再按 task_id 或本地固定顺序推断
+}
+.task_info {
+    id          0 : integer # 任务ID；与 task_promotion_item.id 对应
+    total_value  1 : string # 任务目标值，不是当前累计值；客户端展示时应理解为“目标门槛”
+    reward      2 : string # 旧任务界面沿用的奖励文本：金币奖励直接是数字字符串，道具奖励是 prop["[prop_id:qty]"] 兼容格式
+    task_type   3 : integer # 任务类型：1=一次性任务(once) 2=日任务(daily)
+}
+push_task_promotion 23 {  # 推送代理充值奖励任务
+    request {
+        task_data       0 : *task_promotion_item # 各任务的动态状态与当前进度
+        task_info       1 : *task_info  # 各任务的静态目标值与奖励文本
+        task_refresh_at 2 : integer # 旧任务界面的下一次刷新时间；主要用于日任务跨业务日后由客户端主动重拉
+    }
+}
+
+.agent_level_item {
+    id        0 : integer
+    count     1 : integer # 所需下级充值用户
+    tax_PCT  2 : integer # 税收百分比
+}
+push_agent_level_config 24 {  # 推送代理等级配置
+    request {
+        data 0 : *agent_level_item
+    }
+}
+
+.goods_item {
+    goods_id      0 : integer  # 商品ID
+    goods_name  1 : string # 商品名称
+    price      2 : integer # 价格
+    reward     3 : string # 奖励
+    extra_PCT  4 : integer # 额外奖励百分比
+    recommend  5 : integer # 是否推荐0=否
+    promotion  6 : integer # 促销类型
+    payment_desc  7 : string # 商品描述
+    status     8 : integer # 商品的状态0=关闭
+}
+push_shop_cfg 26 {  # 推送商店数据
+    request {
+        shop_data     0 : *goods_item # 完成情况
+    }
+}
+
+battle_royale_status_changed 27 {
+    request {
+        status              0 : integer
+        status_end_time     1 : integer
+    }
+}
+
+
+battle_royale_game_result 29 { #游戏结果
+    request {
+        game_num            0 : integer
+        lost_area           1 : integer
+        bet_area            2 : integer
+        bet_score           3 : string
+        write_score         4 : string   #得分
+        lost_bet_num        5 : string
+        today_score         6 : string   #今日得分
+    }
+}
+
+.battle_royale_user_record_data {
+    time            0 : integer
+    game_num        1 : integer
+    lost_area       2 : integer
+    bet_area        3 : integer
+    bet_score       4 : string
+    record_score    5 : string
+    bcak_score      6 : string
+}   
+
+battle_royale_user_record 30 { #游戏记录个人参与
+    request {
+        record            0 : *battle_royale_user_record_data
+        is_end            1 : boolean
+    }
+}
+
+.special_bet_data {
+    last_rank_id    0 : integer
+    bet_area        1 : integer
+    bet_score       2 : string
+    nickname        3 : string
+} 
+
+sync_battle_royale_area_bet 31 { #同步各个区域下注信息
+    request {
+        special_bet            0 : *special_bet_data
+        area_bet_score         1 : *string
+    }
+}
+
+.fight_rank_data {
+    id 0 : integer
+    score 1 : integer
+    user_bio 2 : user_bio
+}
+
+sync_battle_royale_rank_list 33 {
+    request {
+        datas 0 : *fight_rank_data
+        action 1 : integer
+        idx 2 : integer
+        rank_id 3 : integer
+    }
+}
+
+.task_reward_log {
+    id     0 : integer   # 任务id
+    reward  1 : string    # 奖励
+    time   2 : integer
+}
+push_task_reward_log 34 {
+    request {
+        need_clear 0 : integer  #是否清空旧队列再插入1=Y
+        datas      1 : *task_reward_log
+    }
+}
+
+.mall_buy_log {
+    id        0 : integer   # id
+    good_id   1 : string    # 商品id
+    order_id  2 : string    # 订单号
+    price     3 : integer   # 价格
+    pay_typ   4 : integer   # 支付方式
+    time      5 : integer   # 时间
+    state     6 : integer   # 订单状态
+    prop_type 7 : integer   # 
+}
+push_mall_buy_log 38 {
+    request {
+        need_clear 0 : integer  #0结束  1还有数据
+        datas      1 : *mall_buy_log
+    }
+}
+
+.zec_record {
+    create_time 0 : integer
+    today_zec_price 1 : integer
+}
+
+send_zec_record 40 {
+    request {
+        datas      1 : *zec_record
+        is_end     2 : boolean
+    }
+}
+
+.user_zec_record {
+    type            0 : integer   #1买卖2盈亏
+    zec_count       1 : integer   #买卖zec数量
+    gem_count       2 : string   #获得或支出宝石数量
+    profit          3 : integer   #盈亏
+    profit_ratio    4 : integer   #盈亏比例百分比
+    create_time     5 : integer   #创建时间
+}
+
+send_user_zec_record 41 {
+    request {
+        datas      1 : *user_zec_record
+        is_end     2 : boolean
+    }
+}
+
+battle_royale_game_end 42 {
+    request {
+        game_num        1 : integer   
+        lost_area       2 : integer   
+        lost_bet_num    3 : string   
+    }
+}
+
+.agent_achievement_rank_info {
+    score 0 : integer
+    rank 1 : integer
+    user_bio 2 : user_bio
+}
+sync_agent_achievement_rank_list 43 {
+    request {
+        datas 0 : *agent_achievement_rank_info
+        action 1 : integer
+        idx 2 : integer
+    }
+}
+
+sync_promotion_overview 44 {  #同步玩家推广概况
+    request {
+        memeber_count 0 : integer  #累计推广人数
+        total_gem 1 : string   #累计奖励宝石
+    }
+}
+
+sync_delete_mail 90 { # 删除邮件
+    request {
+        guids 0 : *string # 邮件guid数组
+    }
+}
+
+pay_order_result 91 { # 玩家支付结果
+    request {
+        out_trade_no 0 : string # 订单号
+        success 1 : boolean
+        pay_money 2: string #付款金额
+        gold   3: string #当前最新金币
+        add_gold   4: string #增加金币
+        id 5 : integer #支付配置的id
+    }
+}
+
+
+sync_incubate_remove 93 {
+    request {
+        id 0 : integer
+    }
+}
+
+.pay_trans_record {
+    out_trade_no 0 : string # 订单号
+    create_time 1 : integer # 创建时间 
+    src_amount 2 : string #体现金额
+    total_amount 3 : string #实际到账金额
+    status 4 : integer #支付状态 0等待支付，1支付成功，2支付失败，3业务以及处理完成
+    verify_status 5 : integer #审批状态 0等待审批，1审核通过，2审核驳回
+    src_type  6 : integer #订单来源0=玩家；1=代理
+    pay_sdk_type 7 : integer #订单来源
+}
+
+sync_pay_trans_record_start 94 { #代付记录推送
+    request {
+        
+    }
+}
+
+sync_pay_trans_record 95 { # 发送代付记录推送
+    request {
+        record_data 0 : *pay_trans_record    #
+    }
+}
+
+sync_pay_trans_record_end 96 { # 结束发送代付记录推送
+    request {
+    }
+}
+
+change_pay_type  97 { # 后台改变支付方式通知客户端刷新
+    request {
+        type           0 : integer
+    }
+}
+
+sync_oneapi_event 98 {
+    request {
+        type 0 : integer #1:下注 2:结算 3:回滚 4:调整
+        change_gem 1 : integer
+        gem 2 : integer
+    }
+}
+
+
+
+.land_info {
+    id             0 : integer # 土地ID
+    level          1 : integer # 级别
+    food_id        2 : integer # 菜id
+    begin_time     3 : integer # 开始时间
+    end_time       4 : integer # 结束时间
+    output_score   5 : integer # 产出积分
+    valid_score    6 : integer # 可收取有效积分
+    can_steal      7 : integer  # 能否偷取
+    state          8 : integer # 土地状态 0=未开垦，1=开垦待播种，2=没成熟,3=已成熟等收割，4=已收割待翻土
+    enabled        9 : integer # 土地是否开放 1=开放 0未开放 
+}
+
+.farmer_info { # 关注人信息
+    accid       0 : integer # 账号id
+    uid         1 : string  # uid
+    nickname    2 : string  # 昵称
+    img_url     3 : string  # 头像URL
+    face_id     4 : integer # 头像ID
+    pay_gold    5 : string  # 付费金币
+    exp         6 : string  # 经验
+    vip         7 : integer # VIP
+}
+
+push_farm_info 100 { # 推送农场信息
+    request {
+        uid              0 : string
+        land             1 : *land_info
+    }
+}
+
+push_farmer_list_begin 101 { # 推送农场关注列表信息 开始
+    request {
+    }
+}
+push_farmer_list 102 { # 推送农场关注列表信息
+    request {
+        farmer   0 : *farmer_info  # 关注人
+    }
+}
+push_farmer_list_end 103 { # 推送农场关注列表信息  结束
+    request {
+    }
+}
+
+push_farm_ranking_list_begin 104 { # 推送农场排行榜 开始
+    request {
+    }
+}
+push_farm_ranking_list_list 105 { # 推送农场排行榜
+    request {
+        farmer   0 : *farmer_info  # 关注人
+    }
+}
+push_farm_ranking_list_end 106 { # 推送农场排行榜  结束
+    request {
+    }
+}
+
+push_farm_massage_begin 107 { # 推送农场消息内容 开始
+    request {
+    }
+}
+push_farm_massage_list 108 { # 推送农场消息内容
+    request {
+        msg_data   0 : *string  # 关注人
+    }
+}
+push_farm_massage_end 109 { # 推送农场消息内容  结束
+    request {
+    }
+}
+
+.punch_card { # 打卡签到
+    index       0 : integer
+    reward      1 : *prop  # 奖励
+}
+push_farm_punch_card_info 110 { # 推送农场打卡签到信息
+    request {
+        punch_card_list    0 : *integer  # 打卡清单 0=未签到、1=已签到
+        config             1 : *punch_card  # 关注人
+    }
+}
+
+sync_agent_pay_trans_fail 111 { # 代理代付失败 通知客户端
+    request {
+        balance    0 : string  # 
+    }
+}
+
+.broadcast_info {
+    id 0 : integer
+    nickname 1 : string
+    quantity 2 : integer
+}
+sync_broadcast_info 112 {
+    request {
+        info 0 : broadcast_info
+    }
+}
+
+.farm_cow_info {
+    id 0 : integer 
+    last_time 1 : integer # 开始时间
+    state 2 : integer # 状态 
+}
+push_farm_cow_info 113 {
+    request {
+        uid 0 : string
+        cows 1 : *farm_cow_info
+        maturation_cycle 2 : integer
+    }
+}
+
+push_farm_seed_visibility 115 { # 推送膨胀种子显示状态
+    request {
+        uid 0 : string
+        show_inflate_seed 1 : integer # 1=显示 0=隐藏
+        reason 2 : string # inflate_limit/revenue_warning/config_reload
+        can_sell_land 3 : integer # 1=可卖地 0=不可卖地
+    }
+}
+
+push_maintenance_notice 116 { # 推送维护通知
+    request {
+        uid 0 : string
+        title 1 : string # 维护标题
+        content 2 : string # 维护正文
+        phase 3 : string # normal/notice_only/maintaining
+        countdown_seconds 4 : integer # 清退前倒计时，0=无倒计时
+    }
+}
+

@@ -1,0 +1,32 @@
+[
+  {
+    "prop_id": 1201,
+    "name": "普通土地券",
+    "prop_kind": 2,
+    "ticket_scene": 1,
+    "effect_type": 0,
+    "effect_value": 0,
+    "cooldown_seconds": 0,
+    "target_scope": 0,
+    "upgrade_level_min": 0,
+    "upgrade_level_max": 0,
+    "enabled": 1,
+    "updated_at": "8/5/2026 12:40:29.171",
+    "created_at": "29/4/2026 15:43:02.867"
+  },
+  {
+    "prop_id": 3001,
+    "name": "化肥",
+    "prop_kind": 3,
+    "ticket_scene": 0,
+    "effect_type": 1,
+    "effect_value": 3600,
+    "cooldown_seconds": 10800,
+    "target_scope": 0,
+    "upgrade_level_min": 0,
+    "upgrade_level_max": 0,
+    "enabled": 1,
+    "updated_at": "7/5/2026 19:30:14.176",
+    "created_at": "29/4/2026 15:43:02.889"
+  }
+]

@@ -1,0 +1,47 @@
+{
+    "importBase": "import",
+    "nativeBase": "native",
+    "name": "common",
+    "deps": [],
+    "uuids": [
+        "08f345bd1",
+        "262d8907-3abe-4b56-9b52-07778d8cbaba",
+        "bab73d93-b63f-407c-a08f-8cc7ebde10fe"
+    ],
+    "paths": {
+        "262d8907-3abe-4b56-9b52-07778d8cbaba": [
+            "c2s",
+            "cc.BufferAsset",
+            1
+        ],
+        "bab73d93-b63f-407c-a08f-8cc7ebde10fe": [
+            "s2c",
+            "cc.BufferAsset",
+            1
+        ]
+    },
+    "scenes": {},
+    "packs": {
+        "08f345bd1": [
+            "262d8907-3abe-4b56-9b52-07778d8cbaba",
+            "bab73d93-b63f-407c-a08f-8cc7ebde10fe"
+        ]
+    },
+    "versions": {
+        "import": [
+            "08f345bd1",
+            "93150"
+        ],
+        "native": [
+            "262d8907-3abe-4b56-9b52-07778d8cbaba",
+            "63d26",
+            "bab73d93-b63f-407c-a08f-8cc7ebde10fe",
+            "cf785"
+        ]
+    },
+    "redirect": [],
+    "debug": true,
+    "extensionMap": {},
+    "hasPreloadScript": true,
+    "dependencyRelationships": {}
+}

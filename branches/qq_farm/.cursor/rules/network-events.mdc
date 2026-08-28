@@ -1,0 +1,45 @@
+---
+description: 修改 NetEvt、InterEvt、EventMessage 或 Model 协议注册时的强制检查清单。
+globs: assets/GameFrame/Event/EventMessage.ts,assets/GameFrame/Models/**,assets/GameFrame/Net/NetMgr.ts
+alwaysApply: false
+---
+
+# 网络与事件改动
+
+## 改 EventMessage.ts 前
+
+1. **禁止**修改已有枚举成员的字符串值
+2. Grep 该字符串：`NetEvt.xxx`、`InterEvt.xxx`、直接字符串
+3. 列出所有 `this.on(...)` 与 `dispatchEvent(...)` 位置
+4. 确认 FarmView / 子 Panel 是否有重复监听同一 NetEvt
+
+## 改 Model c2s/s2c 前
+
+1. Grep 协议名（如 `req_farm_sow`）全项目
+2. 确认只在一个 Model 的 Map 里注册
+3. 检查成功/失败分支是否 dispatch NetEvt（UI 可能依赖失败包）
+4. 分页列表：index==1 覆盖 vs concat 逻辑（FarmModel rank/follow/members）
+5. 改字段写入时 grep `FarmModel.inst.xxx` / `ShareModel.inst.xxx` 消费者
+
+## 改 NetMgr 前
+
+- 影响全部协议收发与重连；最小 diff
+- 不重写 sproto 分发逻辑
+- 前后台：`onEventShow/Hide` 与 LoginModel 重连链联动
+
+## Model 归属速查
+
+| 协议前缀/领域 | Model |
+|---------------|-------|
+| login / heartbeat | LoginModel, PingModel |
+| req_farm_* / push_farm_* | FarmModel |
+| req_commission_* | FarmModel |
+| req_get_farm_rank / follow | FarmModel |
+| req_promotion_* / push_task_promotion | ShareModel |
+| req_backpack_* | BagModel |
+
+## 改完必须
+
+- [ ] grep 协议名 + NetEvt 名
+- [ ] 相关 Panel handler 仍匹配 args 结构
+- [ ] 手动测一条成功 + 一条失败（若有 error_code）

@@ -1,0 +1,44 @@
+---
+description: Farm 模块 UI 开发规范。编辑农场 View、Land、Panel、动画组件时适用。
+globs: assets/Farm/**
+alwaysApply: false
+---
+
+# Farm UI 规范
+
+## 分层职责
+
+- **FarmView**：编排、全局 UI 状态、Bridge 宿主（~800 行）
+- **FarmViewNetwork**：网络/生命周期回调（`FarmViewNetwork.register()`）
+- **FarmViewActions / FarmViewDrag / FarmViewSideUI**：按钮、拖拽、延迟侧栏
+- **FarmLand**：单块土地表现（贴图、动画、触摸回调 upward）
+- **FarmModel**：数据与 `req*` 请求（`assets/GameFrame/Models/FarmModel.ts`）
+- **子 Panel**：独立弹层，通过 `oops.ui.showUI(UIDef.xxx)` 打开
+
+View 禁止直接调用 `NetMgr`；请求走 `FarmModel.inst.req*`。
+
+## FarmView 修改规则
+
+1. 先查 `docs/agent/farm-ui-map.md` 定位功能区块和方法名
+2. 修 Bug / 加功能：读 `docs/agent/farm-bug-fix-template.md`
+3. 网络改动在 `FarmViewNetwork.ts` 的 `register()` 与对应 `C2S*` handler，勿堆在 FarmView
+4. 任何显隐逻辑需检查 `updateFarmUI()` 中 `is_my_farm` 分支
+5. 保留防重复请求锁：`req_seed_map`、`req_pick_up_map`、`is_pick_all_pending`
+
+## 交互陷阱
+
+- 种子/镰刀拖拽：切后台 `GAME_EXIT`、重连 `net_connect` 会调 `resetDragState()`
+- 一键请求发出至回包期间（`is_pick_all_pending`）MOVE 不播种，避免回包乱序
+- 他人农场偷取成功：`C2SFarmPick` 用 `updateLandInfo` 而非 `onPickUp`
+- 延迟 UI：`BroadCast` / `FarmInvite` / `FarmRank` 未加载时，用 `ensureFarmExtraUI(callback)`
+
+## Prefab 注意
+
+`@property` 字段绑定在编辑器 prefab 上。新增 `@property` 需说明需在编辑器绑节点，否则运行时报 null。
+
+## 改完自检
+
+- [ ] 自己农场 + 拜访他人农场 两条路径
+- [ ] 播种拖拽 + 镰刀收割 + 一键按钮
+- [ ] 引导进行中（`FarmGuideView`）是否受影响
+- [ ] 大改动：运行 `@farm-bugbot-review` 或说「review 一下」

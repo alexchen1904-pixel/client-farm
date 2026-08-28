@@ -1,0 +1,812 @@
+[
+  {
+    "level": 0,
+    "exp": 0,
+    "min_exp": 0,
+    "max_exp": 0,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:04.268",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 0
+  },
+  {
+    "level": 1,
+    "exp": 0,
+    "min_exp": 0,
+    "max_exp": 10,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.251",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 10
+  },
+  {
+    "level": 2,
+    "exp": 10,
+    "min_exp": 10,
+    "max_exp": 60,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.272",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 25
+  },
+  {
+    "level": 3,
+    "exp": 50,
+    "min_exp": 60,
+    "max_exp": 160,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.298",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 40
+  },
+  {
+    "level": 4,
+    "exp": 100,
+    "min_exp": 160,
+    "max_exp": 310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.327",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 55
+  },
+  {
+    "level": 5,
+    "exp": 150,
+    "min_exp": 310,
+    "max_exp": 510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.354",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 70
+  },
+  {
+    "level": 6,
+    "exp": 200,
+    "min_exp": 510,
+    "max_exp": 760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.381",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 85
+  },
+  {
+    "level": 7,
+    "exp": 250,
+    "min_exp": 760,
+    "max_exp": 1060,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.407",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 100
+  },
+  {
+    "level": 8,
+    "exp": 300,
+    "min_exp": 1060,
+    "max_exp": 1410,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.441",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 115
+  },
+  {
+    "level": 9,
+    "exp": 350,
+    "min_exp": 1410,
+    "max_exp": 1810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.467",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 130
+  },
+  {
+    "level": 10,
+    "exp": 400,
+    "min_exp": 1810,
+    "max_exp": 2260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.494",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 142
+  },
+  {
+    "level": 11,
+    "exp": 450,
+    "min_exp": 2260,
+    "max_exp": 2760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.534",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 154
+  },
+  {
+    "level": 12,
+    "exp": 500,
+    "min_exp": 2760,
+    "max_exp": 3310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.564",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 166
+  },
+  {
+    "level": 13,
+    "exp": 550,
+    "min_exp": 3310,
+    "max_exp": 3910,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.59",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 178
+  },
+  {
+    "level": 14,
+    "exp": 600,
+    "min_exp": 3910,
+    "max_exp": 4560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.617",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 190
+  },
+  {
+    "level": 15,
+    "exp": 650,
+    "min_exp": 4560,
+    "max_exp": 5260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.643",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 200
+  },
+  {
+    "level": 16,
+    "exp": 700,
+    "min_exp": 5260,
+    "max_exp": 6010,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.664",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 210
+  },
+  {
+    "level": 17,
+    "exp": 750,
+    "min_exp": 6010,
+    "max_exp": 6810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.698",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 220
+  },
+  {
+    "level": 18,
+    "exp": 800,
+    "min_exp": 6810,
+    "max_exp": 7660,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.723",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 230
+  },
+  {
+    "level": 19,
+    "exp": 850,
+    "min_exp": 7660,
+    "max_exp": 8560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.757",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 240
+  },
+  {
+    "level": 20,
+    "exp": 900,
+    "min_exp": 8560,
+    "max_exp": 9510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.776",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 250
+  },
+  {
+    "level": 21,
+    "exp": 950,
+    "min_exp": 9510,
+    "max_exp": 10510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.792",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 260
+  },
+  {
+    "level": 22,
+    "exp": 1000,
+    "min_exp": 10510,
+    "max_exp": 11560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.808",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 270
+  },
+  {
+    "level": 23,
+    "exp": 1050,
+    "min_exp": 11560,
+    "max_exp": 12660,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.823",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 280
+  },
+  {
+    "level": 24,
+    "exp": 1100,
+    "min_exp": 12660,
+    "max_exp": 13810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.84",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 290
+  },
+  {
+    "level": 25,
+    "exp": 1150,
+    "min_exp": 13810,
+    "max_exp": 15010,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.861",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 300
+  },
+  {
+    "level": 26,
+    "exp": 1200,
+    "min_exp": 15010,
+    "max_exp": 16260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.881",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 310
+  },
+  {
+    "level": 27,
+    "exp": 1250,
+    "min_exp": 16260,
+    "max_exp": 17560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.898",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 320
+  },
+  {
+    "level": 28,
+    "exp": 1300,
+    "min_exp": 17560,
+    "max_exp": 18910,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.912",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 330
+  },
+  {
+    "level": 29,
+    "exp": 1350,
+    "min_exp": 18910,
+    "max_exp": 20310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.929",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 340
+  },
+  {
+    "level": 30,
+    "exp": 1400,
+    "min_exp": 20310,
+    "max_exp": 21760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.949",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 350
+  },
+  {
+    "level": 31,
+    "exp": 1450,
+    "min_exp": 21760,
+    "max_exp": 23260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.967",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 360
+  },
+  {
+    "level": 32,
+    "exp": 1500,
+    "min_exp": 23260,
+    "max_exp": 24810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.981",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 370
+  },
+  {
+    "level": 33,
+    "exp": 1550,
+    "min_exp": 24810,
+    "max_exp": 26410,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:23.998",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 380
+  },
+  {
+    "level": 34,
+    "exp": 1600,
+    "min_exp": 26410,
+    "max_exp": 28060,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.014",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 390
+  },
+  {
+    "level": 35,
+    "exp": 1650,
+    "min_exp": 28060,
+    "max_exp": 29760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.031",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 400
+  },
+  {
+    "level": 36,
+    "exp": 1700,
+    "min_exp": 29760,
+    "max_exp": 31510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.048",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 410
+  },
+  {
+    "level": 37,
+    "exp": 1750,
+    "min_exp": 31510,
+    "max_exp": 33310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.062",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 420
+  },
+  {
+    "level": 38,
+    "exp": 1800,
+    "min_exp": 33310,
+    "max_exp": 35160,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.076",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 430
+  },
+  {
+    "level": 39,
+    "exp": 1850,
+    "min_exp": 35160,
+    "max_exp": 37060,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.093",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 440
+  },
+  {
+    "level": 40,
+    "exp": 1900,
+    "min_exp": 37060,
+    "max_exp": 39010,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.109",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 450
+  },
+  {
+    "level": 41,
+    "exp": 1950,
+    "min_exp": 39010,
+    "max_exp": 41010,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.13",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 460
+  },
+  {
+    "level": 42,
+    "exp": 2000,
+    "min_exp": 41010,
+    "max_exp": 43060,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.151",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 470
+  },
+  {
+    "level": 43,
+    "exp": 2050,
+    "min_exp": 43060,
+    "max_exp": 45160,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.165",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 480
+  },
+  {
+    "level": 44,
+    "exp": 2100,
+    "min_exp": 45160,
+    "max_exp": 47310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.18",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 490
+  },
+  {
+    "level": 45,
+    "exp": 2150,
+    "min_exp": 47310,
+    "max_exp": 49510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.195",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 500
+  },
+  {
+    "level": 46,
+    "exp": 2200,
+    "min_exp": 49510,
+    "max_exp": 51760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.211",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 510
+  },
+  {
+    "level": 47,
+    "exp": 2250,
+    "min_exp": 51760,
+    "max_exp": 54060,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.23",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 520
+  },
+  {
+    "level": 48,
+    "exp": 2300,
+    "min_exp": 54060,
+    "max_exp": 56410,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.246",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 530
+  },
+  {
+    "level": 49,
+    "exp": 2350,
+    "min_exp": 56410,
+    "max_exp": 58810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.284",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 540
+  },
+  {
+    "level": 50,
+    "exp": 2400,
+    "min_exp": 58810,
+    "max_exp": 61260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.304",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 550
+  },
+  {
+    "level": 51,
+    "exp": 2450,
+    "min_exp": 61260,
+    "max_exp": 63760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.319",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 560
+  },
+  {
+    "level": 52,
+    "exp": 2500,
+    "min_exp": 63760,
+    "max_exp": 66310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.334",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 570
+  },
+  {
+    "level": 53,
+    "exp": 2550,
+    "min_exp": 66310,
+    "max_exp": 68910,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.35",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 580
+  },
+  {
+    "level": 54,
+    "exp": 2600,
+    "min_exp": 68910,
+    "max_exp": 71560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.367",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 590
+  },
+  {
+    "level": 55,
+    "exp": 2650,
+    "min_exp": 71560,
+    "max_exp": 74260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.382",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 600
+  },
+  {
+    "level": 56,
+    "exp": 2700,
+    "min_exp": 74260,
+    "max_exp": 77010,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.397",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 610
+  },
+  {
+    "level": 57,
+    "exp": 2750,
+    "min_exp": 77010,
+    "max_exp": 79810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.412",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 620
+  },
+  {
+    "level": 58,
+    "exp": 2800,
+    "min_exp": 79810,
+    "max_exp": 82660,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.429",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 630
+  },
+  {
+    "level": 59,
+    "exp": 2850,
+    "min_exp": 82660,
+    "max_exp": 85560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.446",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 640
+  },
+  {
+    "level": 60,
+    "exp": 2900,
+    "min_exp": 85560,
+    "max_exp": 88510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.464",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 650
+  },
+  {
+    "level": 61,
+    "exp": 2950,
+    "min_exp": 88510,
+    "max_exp": 91510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.479",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 660
+  },
+  {
+    "level": 62,
+    "exp": 3000,
+    "min_exp": 91510,
+    "max_exp": 94560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.495",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 670
+  },
+  {
+    "level": 63,
+    "exp": 3050,
+    "min_exp": 94560,
+    "max_exp": 97660,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.51",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 680
+  },
+  {
+    "level": 64,
+    "exp": 3100,
+    "min_exp": 97660,
+    "max_exp": 100810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.528",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 690
+  },
+  {
+    "level": 65,
+    "exp": 3150,
+    "min_exp": 100810,
+    "max_exp": 104010,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.548",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 700
+  },
+  {
+    "level": 66,
+    "exp": 3200,
+    "min_exp": 104010,
+    "max_exp": 107260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.562",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 710
+  },
+  {
+    "level": 67,
+    "exp": 3250,
+    "min_exp": 107260,
+    "max_exp": 110560,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.577",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 720
+  },
+  {
+    "level": 68,
+    "exp": 3300,
+    "min_exp": 110560,
+    "max_exp": 113910,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.592",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 730
+  },
+  {
+    "level": 69,
+    "exp": 3350,
+    "min_exp": 113910,
+    "max_exp": 117310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.607",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 740
+  },
+  {
+    "level": 70,
+    "exp": 3400,
+    "min_exp": 117310,
+    "max_exp": 120760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.622",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 750
+  },
+  {
+    "level": 71,
+    "exp": 3450,
+    "min_exp": 120760,
+    "max_exp": 124260,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.641",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 760
+  },
+  {
+    "level": 72,
+    "exp": 3500,
+    "min_exp": 124260,
+    "max_exp": 127810,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.655",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 770
+  },
+  {
+    "level": 73,
+    "exp": 3550,
+    "min_exp": 127810,
+    "max_exp": 131410,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.673",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 780
+  },
+  {
+    "level": 74,
+    "exp": 3600,
+    "min_exp": 131410,
+    "max_exp": 135060,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.689",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 790
+  },
+  {
+    "level": 75,
+    "exp": 3650,
+    "min_exp": 135060,
+    "max_exp": 138760,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.704",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 800
+  },
+  {
+    "level": 76,
+    "exp": 3700,
+    "min_exp": 138760,
+    "max_exp": 142510,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.718",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 810
+  },
+  {
+    "level": 77,
+    "exp": 3750,
+    "min_exp": 142510,
+    "max_exp": 146310,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.733",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 820
+  },
+  {
+    "level": 78,
+    "exp": 3800,
+    "min_exp": 146310,
+    "max_exp": 150160,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.759",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 830
+  },
+  {
+    "level": 79,
+    "exp": 3850,
+    "min_exp": 150160,
+    "max_exp": 154060,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.776",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 840
+  },
+  {
+    "level": 80,
+    "exp": 3900,
+    "min_exp": 154060,
+    "max_exp": 157960,
+    "enabled": 1,
+    "updated_at": "6/5/2026 16:31:24.795",
+    "created_at": "2/4/2026 18:26:52.618",
+    "daily_steal_limit": 850
+  }
+]

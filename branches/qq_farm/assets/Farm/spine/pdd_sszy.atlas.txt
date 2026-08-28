@@ -1,0 +1,20 @@
+
+pdd_sszy.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+g
+  rotate: false
+  xy: 2, 104
+  size: 112, 112
+  orig: 128, 128
+  offset: 8, 8
+  index: -1
+shouzhi
+  rotate: false
+  xy: 2, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1

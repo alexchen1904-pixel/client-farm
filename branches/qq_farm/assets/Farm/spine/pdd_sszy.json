@@ -1,0 +1,79 @@
+{
+"skeleton": { "hash": "qB+iEJHnLe069PKMhW5DGvI+1rs", "spine": "3.7.94", "width": 443.21, "height": 506.6, "images": "F:/美术需求/乌龟/可领取贝壳/", "audio": "F:/1221/2021/12.31/spine/乌龟" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "骨骼", "parent": "root" },
+	{ "name": "all", "parent": "骨骼" },
+	{ "name": "glow", "parent": "all", "scaleX": 3, "scaleY": 3 },
+	{ "name": "shouzhi", "parent": "all", "scaleX": 2, "scaleY": 2 },
+	{
+		"name": "shouzhi2",
+		"parent": "shouzhi",
+		"length": 175.62,
+		"rotation": 120.52,
+		"x": 115.87,
+		"y": -174.73,
+		"scaleX": 0.8,
+		"scaleY": 0.8
+	}
+],
+"slots": [
+	{ "name": "shouzhi", "bone": "shouzhi2", "attachment": "shouzhi" },
+	{ "name": "g", "bone": "glow", "color": "ffffff00", "attachment": "g", "blend": "additive" }
+],
+"skins": {
+	"default": {
+		"g": {
+			"g": { "y": -0.59, "width": 128, "height": 128 }
+		},
+		"shouzhi": {
+			"shouzhi": { "x": 80.1, "y": -3.31, "rotation": -120.52, "width": 100, "height": 100 }
+		}
+	}
+},
+"animations": {
+	"animation": {
+		"slots": {
+			"g": {
+				"color": [
+					{
+						"time": 0,
+						"color": "ffffff00",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.5,
+						"color": "ffffff1a",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"glow": {
+				"scale": [
+					{ "time": 0, "x": 1.333, "y": 1.333 }
+				]
+			},
+			"shouzhi2": {
+				"translate": [
+					{
+						"time": 0,
+						"x": -26.81,
+						"y": 45.48,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.5,
+						"x": -2.62,
+						"y": 4.44,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1, "x": -26.81, "y": 45.48 }
+				]
+			}
+		}
+	}
+}
+}
